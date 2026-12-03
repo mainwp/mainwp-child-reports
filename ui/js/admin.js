@@ -40,10 +40,10 @@ jQuery(
 							icon = $elem.data( 'icon' );
 						}
 
+						$result.text( record.text );
 						if ( icon ) {
-							$result.html( '<img src="' + icon + '" class="wp-mainwp-stream-select2-icon">' );
+							$result.prepend( $( '<img>' ).addClass( 'wp-mainwp-stream-select2-icon' ).attr( 'src', icon ) );
 						}
-						$result.append( record.text );
 
 						return $result;
 					},

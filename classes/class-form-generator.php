@@ -164,8 +164,8 @@ class Form_Generator {
 					}
 					$output  .= sprintf(
 						'<option class="parent" value="%1$s" %3$s>%2$s</option>',
-						$parent['value'],
-						$parent['text'],
+						esc_attr( $parent['value'] ),
+						esc_html( $parent['text'] ),
 						$selected
 					);
 					$values[] = $parent['value'];
@@ -173,8 +173,8 @@ class Form_Generator {
 						foreach ( $parent['children'] as $child ) {
 							$output  .= sprintf(
 								'<option class="child" value="%1$s" %3$s>%2$s</option>',
-								$child['value'],
-								$child['text'],
+								esc_attr( $child['value'] ),
+								esc_html( $child['text'] ),
 								selected( $args['value'], $child['value'], false )
 							);
 							$values[] = $child['value'];
@@ -187,9 +187,10 @@ class Form_Generator {
 				foreach ( $selected_values as $selected_value ) {
 					if ( ! empty( $selected_value ) && ! in_array( $selected_value, array_map( 'strval', $values ), true ) ) {
 						$output .= sprintf(
-							'<option value="%1$s" %2$s>%1$s</option>',
-							$selected_value,
-							selected( true, true, false )
+							'<option value="%1$s" %2$s>%3$s</option>',
+							esc_attr( $selected_value ),
+							selected( true, true, false ),
+							esc_html( $selected_value )
 						);
 					}
 				}

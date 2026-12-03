@@ -14,9 +14,9 @@ jQuery(
 									return item.text;
 								}
 								if (item.id.indexOf('-') === -1) {
-									return $('<span class="parent">' + item.text + '</span>');
+									return $('<span class="parent">').text(item.text);
 								} else {
-									return $('<span class="child">' + item.text + '</span>');
+									return $('<span class="child">').text(item.text);
 								}
 							},
 							matcher: function (params, data) {
@@ -137,7 +137,7 @@ jQuery(
 								var $result = $('<div>').text(object.text);
 
 								if ('undefined' !== typeof object.icon && object.icon) {
-									$result.prepend($('<img src="' + object.icon + '" class="wp-mainwp-stream-select2-icon">'));
+									$result.prepend($('<img>').addClass('wp-mainwp-stream-select2-icon').attr('src', object.icon));
 
 									// Add more info to the container
 									$result.attr('title', object.tooltip);
@@ -290,7 +290,7 @@ jQuery(
 
 		$('.mainwp-stream-exclude-list tr:not(.hidden) select.select2-select.author_or_role').each(
 			function () {
-				var $option = $('<option selected>' + $(this).data('selected-text') + '</option>').val($(this).data('selected-id'));
+				var $option = $('<option selected>').text($(this).attr('data-selected-text')).val($(this).data('selected-id'));
 				$(this).append($option).trigger('change');
 			}
 		);
