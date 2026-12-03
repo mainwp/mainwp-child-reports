@@ -7,7 +7,7 @@ Plugin URI: https://mainwp.com
 Requires at least: 6.0
 Tested up to: 6.9.4
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,6 +35,12 @@ Credit to the [Stream Plugin](https://wordpress.org/plugins/stream/) which the M
 2. The MainWP Child Reports Settings Screen
 
 == Changelog ==
+
+= 2.4 - 12-3-2026 =
+
+* Fixed: Missing WordPress core auto-updates in Pro Reports when WP Cron Tracking is disabled.
+* Fixed: Missing installation records for plugin and theme ZIP uploads through MainWP Dashboard, including uploads that replace an existing version.
+* Fixed: Display of names, avatars, and labels containing special characters in report filters and saved exclusion rules.
 
 = 2.3.1 - 4-15-2026 =
 
